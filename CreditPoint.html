@@ -73,6 +73,85 @@
         #creditPointRequestForm input[type=file] {
             max-width: 100%
         }
+
+        #pageUnavailableDialog {
+            box-sizing: border-box;
+            width: min(436px, calc(100% - 32px));
+            height: 238px;
+            max-width: none;
+            max-height: calc(100% - 32px);
+            padding: 26px 21px 22px 26px;
+            border: 1px solid #e2e4e7;
+            border-radius: 6px;
+            color: #292d32;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+        }
+
+        #pageUnavailableDialog::backdrop {
+            background: rgba(25, 30, 36, .28);
+        }
+
+        .page-unavailable-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-unavailable-icon {
+            display: inline-flex;
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #fff0e3;
+            color: #f58200;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .page-unavailable-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .page-unavailable-close {
+            margin-left: auto;
+            padding: 0 0 2px 8px;
+            border: 0;
+            background: transparent;
+            color: #737b84;
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .page-unavailable-message {
+            margin: 17px 0 0;
+            color: #565e68;
+            font-size: 13px;
+            line-height: 19px;
+        }
+
+        .page-unavailable-confirm {
+            display: block;
+            width: 95px;
+            height: 33px;
+            margin: 18px 0 0 auto;
+            border: 0;
+            border-radius: 4px;
+            background: #f58200;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .page-unavailable-close:focus-visible,
+        .page-unavailable-confirm:focus-visible {
+            outline: 2px solid #292d32;
+            outline-offset: 2px;
+        }
         
         @media(max-width:767px) {
             #creditpointtab {
@@ -2909,6 +2988,38 @@ Click to open user menu" type="button"><div class="d-none d-lg-inline-flex flex-
         <!-- PAGE HELP PANEL: tab Guides (Usage guidance atau panduan DB) dan Ask Metta (chat page assistant).
      Di luar root Vue #tigerpool-header agar DOM chat tidak di-render ulang Vue. -->
     </div>
+    <dialog aria-labelledby="pageUnavailableTitle" id="pageUnavailableDialog">
+        <div class="page-unavailable-heading">
+            <span aria-hidden="true" class="page-unavailable-icon">!</span>
+            <h2 class="page-unavailable-title" id="pageUnavailableTitle">Page unavailable</h2>
+            <button aria-label="Close dialog" class="page-unavailable-close" type="button">&times;</button>
+        </div>
+        <p class="page-unavailable-message">This page isn’t available to your account right now. Contact your administrator if you need access.</p>
+        <button class="page-unavailable-confirm" type="button">Got it</button>
+    </dialog>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const unavailableDialog = document.getElementById('pageUnavailableDialog');
+            const inaccessibleHeading = Array.from(document.querySelectorAll('.px-3.py-2.fw-semibold'))
+                .find(heading => heading.textContent.trim() === 'Inaccessible');
+            if (!unavailableDialog || !inaccessibleHeading) return;
+
+            unavailableDialog.querySelectorAll('.page-unavailable-close, .page-unavailable-confirm')
+                .forEach(button => button.addEventListener('click', () => unavailableDialog.close()));
+            unavailableDialog.addEventListener('click', event => {
+                if (event.target === unavailableDialog) unavailableDialog.close();
+            });
+            document.querySelectorAll('.navigation-dropdown a:not([data-bs-toggle="collapse"])')
+                .forEach(link => {
+                    if (inaccessibleHeading.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING) {
+                        link.addEventListener('click', event => {
+                            event.preventDefault();
+                            unavailableDialog.showModal();
+                        });
+                    }
+                });
+        });
+    </script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // Keep the five tabs entirely client-side.
