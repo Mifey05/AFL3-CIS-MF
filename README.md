@@ -11,9 +11,9 @@ A design prototype that fixes two navigation problems in the student portal: Cre
 | Item | Link |
 |---|---|
 | PRD | [docs/PRD.md](docs/PRD.md) |
-| Jira project (key `KP`) | [Jira board](ADD-JIRA-URL-HERE) |
-| Figma design | [Figma](ADD-FIGMA-URL-HERE) |
-| Evidence memo | [docs/EvidenceMemo.pdf](docs/EvidenceMemo.pdf) |
+| Jira project (key `KP`) | [Jira board](https://student-team-wfeu62pp.atlassian.net/jira/software/projects/KP/boards/2/timeline?atlOrigin=eyJpIjoiZjBkOWRhMDRmOTA3NDdhZGE5MGU3NDk5YzYwOTMzNTEiLCJwIjoiaiJ9) |
+| Figma design | [Figma](https://www.figma.com/design/jNThljvSXA74yQWpy1bWP2/AFL3-CIS-MF?node-id=0-1&t=WpEz5qrqf6PiWdoD-0) |
+
 
 ## Product context
 
@@ -49,30 +49,13 @@ The updated user guide is a Won't have for this release.
 
 ## Getting started
 
-> **Fill this section from the real project files.** The commands below are placeholders for a typical web prototype. Replace them with what actually works in this repository.
-
 ```bash
 # 1. Clone
 git clone https://github.com/Mifey05/AFL3-CIS-MF.git
 cd AFL3-CIS-MF
-
-# 2. Install (if the project uses Node)
-npm install
-
-# 3. Run
-npm run dev
 ```
 
-Open the URL printed in the terminal (usually http://localhost:5173 or http://localhost:3000).
-
-If the prototype is static HTML, open `index.html` in a browser instead.
-
-## Tests
-
-```bash
-npm run lint     # code style
-npm test         # tests, if present
-```
+the prototype is static HTML, open `index.html` in a browser.
 
 Manual check for the main acceptance criteria:
 1. Open My Information, then Credit Point. The Request Credit Point tab is next to Mandatory Credit Point.

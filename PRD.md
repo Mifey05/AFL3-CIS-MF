@@ -80,12 +80,6 @@ List any assumptions you have about your users, technical constraints, or busine
 |Booking|
 |Research and Community<br>Development|
 
-
-
-## **Milestones** 
-
-Add roadmap link here 
-
 ## **<u>Requirements</u>** 
 
 |**Requirement**|**User Story**|**Importance**|**Jira Issue**|**Notes**|
